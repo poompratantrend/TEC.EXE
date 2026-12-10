@@ -600,10 +600,33 @@ body>.intro + .stats{background:var(--bg)}
   .intro .badges.trust span:nth-of-type(n+2){display:none}
   .story3d{min-height:100svh}
 }
-.story3d .hero-content{padding:80px 0}
 .story3d h2{text-shadow:0 0 18px rgba(255,255,255,.95)}
 /* the trust strip is a row of chips, not the awards grid that shares the .trust name */
 .badges.trust{display:flex!important;grid-template-columns:none}
 .intro{padding-bottom:24px}
 .intro + section{padding-top:56px}
 @media (max-width:980px){.intro + section{padding-top:40px}}
+
+/* the 3D sits in a framed window inside the page, not full-bleed: it reads as a supporting demo, not the page itself */
+.story3d,.explorer3d{width:min(1240px,100% - 32px);margin:8px auto 88px;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(6,40,24,.45);scroll-margin-top:96px;isolation:isolate}
+.story3d{min-height:min(76svh,700px);align-items:flex-start}
+.story3d::before,.explorer3d::before{display:none!important}
+.story3d .wrap,.explorer3d .wrap{width:calc(100% - 48px)}
+.story3d .hero-content{padding:24px 28px;margin:28px 0;max-width:440px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px}
+.story3d h2{margin:10px 0 6px;text-shadow:none}
+.story3d .hero-content p.lead{margin:0;text-shadow:none;font-size:.98rem}
+.explorer3d{min-height:min(86svh,800px)}
+.explorer3d .explorer{min-height:min(86svh,800px);padding:28px 0 76px}
+.sec-head + .story3d{margin-top:0}
+@media (max-width:980px){
+  .story3d,.explorer3d{width:calc(100% - 20px);border-radius:20px;margin:0 auto 56px}
+  .story3d{min-height:72svh}
+  .story3d .hero-content{margin:14px 0;padding:14px 16px;max-width:none}
+  .story3d .hero-content p.lead{display:none}
+  .explorer3d,.explorer3d .explorer{min-height:84svh}
+  .explorer3d .explorer>div:first-child{padding-top:14px}
+}
+.story3d h2{font-size:clamp(1.35rem,2.1vw,1.85rem)}
+.stats + .story3d{margin-top:56px}
+section + .story3d{margin-top:0}
+@media (max-width:980px){.hero.story3d .hero-content{padding:14px 16px!important;margin:14px 0}}
