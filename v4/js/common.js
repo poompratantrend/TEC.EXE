@@ -202,15 +202,13 @@
         n.replaceWith(frag);
       });
     };
-    let runs = 0;
     window.thaiBreak = root => {
-      if (++runs > 400) return;                           // safety valve
-      let n = 0;
-      (root || document).querySelectorAll('h1,h2,h3,p,.company b,.facts dd b,.facts dd span,.beats li,.ticks li').forEach(el => { if (!el.dataset.thw) { el.dataset.thw = 1; fix(el); n++; } });
+      (root || document).querySelectorAll('h1,h2,h3,p,.company b,.facts dd b,.facts dd span,.beats li,.ticks li').forEach(el => { if (!el.dataset.thw && !el.closest('.thw')) { el.dataset.thw = 1; fix(el); } });   // never the word spans made here: wrapping those again looped on every frame
     };
     thaiBreak();
     let queued = false;                                 // content injected later (service panel, gallery) gets the same treatment
-    new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; thaiBreak(); }); } }).observe(document.body, { childList: true, subtree: true });
+    const mo = new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; thaiBreak(); mo.takeRecords(); }); } });   // takeRecords: its own changes must not wake it again
+    mo.observe(document.body, { childList: true, subtree: true });
   })();
 
   // reveal + counters
