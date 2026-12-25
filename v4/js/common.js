@@ -12,7 +12,7 @@
 
   const header = `
   <nav class="nav" id="nav"><div class="wrap bar">
-    <a href="index.html" class="logo"><img src="assets/trend-e.png" alt="I-TEC / TREND"><span>I-TEC<small>WASTE SOLUTIONS</small></span></a>
+    <a href="index.html" class="logo"><img src="assets/trend-e-s.png" alt="I-TEC / TREND"><span>I-TEC<small>WASTE SOLUTIONS</small></span></a>
     <ul>${PAGES.map(([h, t]) => `<li><a href="${h}"${h === here ? ' class="active"' : ''}>${t}</a></li>`).join('')}<li class="m-only"><a href="contact.html#form">ขอใบเสนอราคา →</a></li><li class="m-only"><a href="https://line.me/ti/p/~@itecwaste" target="_blank" rel="noopener"><span class="soc soc-line">${icon('line')}</span>LINE @itecwaste</a></li></ul>
     <a href="contact.html#form" class="btn btn-lime">ขอใบเสนอราคา →</a>
     <button class="burger" aria-label="เมนู">☰</button>
@@ -21,7 +21,7 @@
   const footer = `
   <footer><div class="wrap">
     <div class="cols">
-      <div><div class="f-logos"><img src="assets/itec-logo.png" alt="ศูนย์ I-TEC"><img src="assets/trend-logo-wide.jpg" alt="TREND INTERTRADE"></div>
+      <div><div class="f-logos"><img src="assets/itec-logo-s.png" alt="ศูนย์ I-TEC"><img src="assets/trend-logo-wide.jpg" alt="TREND INTERTRADE"></div>
         <p style="max-width:340px">ศูนย์บริหารจัดการขยะติดเชื้อ และขยะอันตรายทางการแพทย์ ครบวงจร โดย บริษัท เทร็นด์ อินเตอร์เทรด จำกัด<br>472/1 ซ.เพชรเกษม 55/2 แขวงหลักสอง เขตบางแค กรุงเทพฯ 10160</p></div>
       <div><h4>เมนู</h4><ul>${PAGES.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
       <div><h4>ช่องทางติดต่อ</h4><ul>
@@ -31,7 +31,7 @@
         <li><a href="https://www.tiktok.com/@itec481" target="_blank" rel="noopener"><span class="soc soc-tiktok">${icon('tiktok')}</span>TikTok @itec481</a></li>
         <li><a href="mailto:otrend@hotmail.com"><span class="soc soc-mail">${icon('mail')}</span>otrend@hotmail.com</a></li></ul></div>
     </div>
-    <div class="bottom"><span>© 2026 itecwastesolutions — ต้นแบบดีไซน์ใหม่</span><span>ISO 9001:2015 · THAI SME-GP</span></div>
+    <div class="bottom"><span>© 2026 itecwastesolutions</span><span>ISO 9001:2015 · THAI SME-GP</span></div>
     <p class="credits">โมเดล 3D แบบ low poly จาก Kenney (kenney.nl, CC0)</p>
   </div></footer>`;
 
@@ -111,7 +111,7 @@
       }, COVER * slow);
     });
 
-    // arriving: the green already covers the page (head script + CSS); we fly through once the 3D has drawn (or soon anyway)
+    // arriving: the green already covers the page (head script + CSS); we fly through as soon as the page has painted
     let arrived = false;
     try { arrived = Date.now() - +(sessionStorage.getItem('itecInk') || 0) < 8000; sessionStorage.removeItem('itecInk'); } catch (err) {}
     if (arrived && !reduce) {
@@ -122,10 +122,10 @@
       const open = () => {
         if (opened) return; opened = true;
         set('out');
-        setTimeout(() => { el.className = 'zoomx'; }, 900 * slow);
+        setTimeout(() => { el.className = 'zoomx'; dispatchEvent(new Event('itec:opened')); }, 750 * slow);   // the 3D starts building now
       };
-      if (document.body.dataset.scene && document.getElementById('stage')) { addEventListener('itec3d:done', open, { once: true }); setTimeout(open, 900); }
-      else requestAnimationFrame(() => requestAnimationFrame(open));
+      requestAnimationFrame(() => requestAnimationFrame(open));
+      setTimeout(open, 600);                              // in case frames are held back
     } else document.documentElement.classList.remove('ink-cover', 'ink-arrive');
 
     addEventListener('pageshow', e => {                // back/forward cache: come back to the page, not to the cover
@@ -143,7 +143,7 @@
       'ทุกขั้นตอน', 'มาตรฐาน', 'ไว้ใจได้', 'อุณหภูมิสูง', 'ควบคุมอุณหภูมิ', 'เตาเผา', 'ใบเสนอราคา', 'สถานพยาบาล', 'ผู้ประกอบการ',
       'ศูนย์กำจัด', 'ปลอดมลพิษ', 'ผ้าอนามัย', 'เอกสารสำคัญ', 'ถังบรรจุ', 'ทำความสะอาด', 'เก็บขน', 'ขั้นตอน', 'โปร่งใส', 'ตรวจสอบได้',
       'ตรวจสอบย้อนกลับได้', 'จัดเก็บ', 'ผู้เชี่ยวชาญ', 'เทร็นด์ อินเตอร์เทรด', 'โรงพยาบาล', 'การแพร่เชื้อ', 'จังหวัดใกล้เคียง', 'กรุงเทพฯ', 'ปริมณฑล',
-      'เรียลไทม์', 'ต้นทาง', 'รายแรก', 'ประเทศไทย', 'นายกรัฐมนตรี', 'ติดเชื้อ', 'อันตราย', 'การจัดการ', 'บริการ', 'ของคุณ', 'วันนี้'];
+      'เรียลไทม์', 'ต้นทาง', 'รายแรก', 'ประเทศไทย', 'นายกรัฐมนตรี', 'ติดเชื้อ', 'อันตราย', 'การจัดการ', 'บริการ', 'ของคุณ', 'วันนี้', 'ภาครัฐ', 'สิ่งแวดล้อม'];
     const GLUE = new Set(['และ', 'ของ', 'ด้วย', 'ตาม', 'ให้', 'จาก', 'สู่', 'ที่', 'ใน', 'กับ', 'หรือ', 'แก่', 'โดย', 'การ', 'ความ', 'ทาง', 'ผู้']);
     const maxLen = Math.max(...PHRASES.map(p => p.length));
     const units = text => {
@@ -155,7 +155,8 @@
         out.push(w.slice(i, best).join('')); i = best;
       }
       const merged = [];                                   // connectors stick to what follows
-      out.forEach(u => { const prev = merged[merged.length - 1]; if (prev !== undefined && GLUE.has(prev.trim()) && !/\s$/.test(prev)) merged[merged.length - 1] = prev + u; else merged.push(u); });
+      const latin = (a, b) => /[A-Za-z0-9.:-]$/.test(a) && /^[A-Za-z0-9.:-]/.test(b);   // I-TEC, E-Manifest, 9001:2015 stay whole
+      out.forEach(u => { const prev = merged[merged.length - 1]; if (prev !== undefined && (latin(prev, u) || GLUE.has(prev.trim()) && !/\s$/.test(prev))) merged[merged.length - 1] = prev + u; else merged.push(u); });
       return merged;
     };
     const fix = el => {
@@ -225,19 +226,5 @@
     panel.style.height = h0 + 'px'; void panel.offsetWidth; panel.style.height = h1 + 'px';
     clearTimeout(panel.t); panel.t = setTimeout(() => { panel.style.height = ''; }, 500);
   };
-
-  // 3D tilt (tilt elements are never .rv, so transitions don't fight)
-  window.applyTilt = (root = document) => {
-    if (!matchMedia('(hover:hover)').matches) return;
-    root.querySelectorAll('.tilt:not([data-tilt])').forEach(c => {
-      c.dataset.tilt = 1;
-      c.addEventListener('pointermove', e => {
-        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        c.style.transform = `perspective(900px) rotateY(${(x - 0.5) * 12}deg) rotateX(${(0.5 - y) * 12}deg)`;
-      });
-      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-    });
-  };
-  applyTilt();
 
 })();

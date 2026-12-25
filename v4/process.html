@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/trend-e.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=v4-62">
+<link rel="stylesheet" href="css/style.css?v=v4-71">
 <script>try{if(Date.now()-(+sessionStorage.getItem("itecInk")||0)<8000&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ink-arrive","ink-cover")}catch(e){}</script>
 </head>
 <body data-scene="process">
@@ -20,7 +20,7 @@
       <p class="lead">คัดแยกที่ต้นทาง เก็บขนด้วยรถควบคุมอุณหภูมิ เผาทำลายด้วยอุณหภูมิสูง และบันทึกปริมาณขยะด้วย E-Manifest ทุกครั้ง</p>
       <div class="cta"><a href="contact.html#form" class="btn btn-lime">ขอใบเสนอราคาฟรี</a><a href="#explore" class="btn btn-ghost">ดูแบบ 3D ↓</a></div>
     </div>
-    <figure class="intro-photo"><img src="assets/gallery-13.jpg" alt="พนักงาน I-TEC ที่รถเก็บขน"></figure>
+    <figure class="intro-photo"><img fetchpriority="high" src="assets/gallery-13.jpg" alt="พนักงาน I-TEC ที่รถเก็บขน"></figure>
   </div>
 </header>
 
@@ -28,10 +28,10 @@
   <div class="wrap">
     <div class="sec-head rv"><div><span class="tag">สรุป</span><h2>4 ขั้นตอน โปร่งใส ตรวจสอบได้</h2></div><p>ทีมงานผ่านการฝึกอบรมการป้องกันและระงับการแพร่เชื้อจากมูลฝอยติดเชื้อ</p></div>
     <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
-      <article class="card tilt"><span class="num">01</span><div class="thumb contain"><img src="assets/bin-bag.png" alt="" loading="lazy"></div><div class="body"><h3>คัดแยก &amp; บรรจุ</h3><p>ถังและถุงแดงมาตรฐาน</p></div></article>
-      <article class="card tilt"><span class="num">02</span><div class="thumb"><img src="assets/gallery-26.jpg" alt="" loading="lazy"></div><div class="body"><h3>เก็บขน</h3><p>รถควบคุมอุณหภูมิ + GPS</p></div></article>
-      <article class="card tilt"><span class="num">03</span><div class="thumb"><img src="assets/gallery-4.jpg" alt="" loading="lazy"></div><div class="body"><h3>เผาทำลาย</h3><p>เตาเผาอุณหภูมิสูงปลอดมลพิษ</p></div></article>
-      <article class="card tilt"><span class="num">04</span><div class="thumb"><img src="assets/gallery-19.jpg" alt="" loading="lazy"></div><div class="body"><h3>รายงานผล</h3><p>Manifest / E-Manifest</p></div></article>
+      <article class="card"><span class="num">01</span><div class="thumb contain"><img src="assets/bin-bag.png" alt="" loading="lazy"></div><div class="body"><h3>คัดแยก &amp; บรรจุ</h3><p>ถังและถุงแดงมาตรฐาน</p></div></article>
+      <article class="card"><span class="num">02</span><div class="thumb"><img src="assets/gallery-26.jpg" alt="" loading="lazy"></div><div class="body"><h3>เก็บขน</h3><p>รถควบคุมอุณหภูมิ + GPS</p></div></article>
+      <article class="card"><span class="num">03</span><div class="thumb"><img src="assets/gallery-4.jpg" alt="" loading="lazy"></div><div class="body"><h3>เผาทำลาย</h3><p>เตาเผาอุณหภูมิสูงปลอดมลพิษ</p></div></article>
+      <article class="card"><span class="num">04</span><div class="thumb"><img src="assets/gallery-19.jpg" alt="" loading="lazy"></div><div class="body"><h3>รายงานผล</h3><p>Manifest / E-Manifest</p></div></article>
     </div>
   </div>
 </section>
@@ -48,7 +48,7 @@
   <div class="svc-arrows"><button data-go="-1" aria-label="ขั้นก่อนหน้า">‹</button><span id="stepCount">1 / 4</span><button data-go="1" aria-label="ขั้นถัดไป">›</button></div>
 </section>
 
-<script src="js/common.js?v=v4-62"></script>
+<script src="js/common.js?v=v4-71"></script>
 <script>
 // steps work like the services page: tap / arrows / keys / swipe. The 3D travels continuously to the chosen step.
 (() => {
@@ -88,9 +88,11 @@
   hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   hero.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50 && !e.target.closest('.svc-list')) pick(cur + (dx < 0 ? 1 : -1), true); sx = null; });
   pick(0);
-  setInterval(() => { if (auto) pick(cur + 1); }, 7000);
+  const seen = () => { const r = hero.getBoundingClientRect(); return !document.hidden && r.top < innerHeight * .6 && r.bottom > innerHeight * .4; };
+  let watched = 0;                                        // moves on by itself after 7 s of being watched
+  setInterval(() => { watched = seen() ? watched + 1 : 0; if (auto && watched >= 7) { watched = 0; pick(cur + 1); } }, 1000);
 })();
 </script>
-<script src="js/dist/scene.js?v=v4-62"></script>
+<script src="js/dist/scene.js?v=v4-71"></script>
 </body>
 </html>
