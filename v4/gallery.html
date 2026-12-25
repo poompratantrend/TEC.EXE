@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#e6f0e9">
+<meta name="theme-color" content="#ffffff">
 <title>ผลงาน — I-TEC</title>
 <link rel="icon" href="assets/trend-e.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=v4-73">
+<link rel="stylesheet" href="css/style.css?v=v4-82">
 <script>try{if(Date.now()-(+sessionStorage.getItem("itecInk")||0)<8000&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ink-arrive","ink-cover")}catch(e){}</script>
 <style>
 /* albums: one lead photo and up to four chosen ones; the rest open in the viewer */
-.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.jump a{font-family:Prompt;font-size:.9rem;padding:8px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--brand-dark);transition:background .2s,border-color .2s}
-.jump a:hover{background:var(--mint);border-color:var(--brand-2)}
+.jump{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px}
+.jump a{font-family:Prompt;font-weight:600;font-size:.98rem;color:var(--act);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.jump a:hover{text-decoration-thickness:3px}
 .alb{scroll-margin-top:110px}
 .alb + .alb{margin-top:72px}
 .alb-head{display:flex;justify-content:space-between;align-items:end;gap:14px 30px;flex-wrap:wrap;margin-bottom:20px}
@@ -47,24 +47,25 @@
 </head>
 <body>
 
-<header class="intro">
-  <div class="wrap intro-grid">
-    <div class="intro-text">
-      <h1>ภาพการทำงาน<span class="hl">จริง</span><br>ของทีม I-TEC</h1>
-      <p class="lead">ตั้งแต่การเก็บขนที่ต้นทาง การดูแลความสะอาดถังบรรจุ จนถึงการอบรมและเยี่ยมชมศูนย์กำจัด</p>
-      <nav class="jump" id="jump" aria-label="หมวดภาพ"></nav>
-    </div>
-    <figure class="intro-photo"><img fetchpriority="high" src="assets/gallery-4.jpg" alt="คณะเยี่ยมชมศูนย์กำจัด"></figure>
+<header class="head">
+  <div class="wrap">
+    <h1>ภาพการทำงานจริง<br>ของทีม I-TEC</h1>
+    <div><p class="lead">ตั้งแต่การเก็บขนที่ต้นทาง การดูแลความสะอาดถังบรรจุ จนถึงการอบรมและเยี่ยมชมศูนย์กำจัด</p>
+      <nav class="jump" id="jump" aria-label="หมวดภาพ"></nav></div>
   </div>
 </header>
 
-<section><div class="wrap" id="albums"></div></section>
+<section class="flush"><div class="wrap" id="albums"></div></section>
 
-<section style="padding-top:0">
-  <div class="wrap"><div class="band rv">
-    <div><h2>อยากให้ทีมนี้ดูแลหน่วยงานของคุณ?</h2><p style="opacity:.85">ปรึกษาฟรี บอกประเภทขยะและปริมาณ เราเสนอราคาให้</p></div>
-    <div class="cta" style="margin:0"><a href="contact.html#form" class="btn btn-lime">ขอใบเสนอราคา</a></div>
-  </div></div>
+<section class="closer deep">
+  <div class="wrap">
+    <div><h2>อยากให้ทีมนี้ดูแลหน่วยงานของคุณ?</h2><p class="lead">ปรึกษาฟรี บอกประเภทขยะและปริมาณ เราเสนอราคาให้</p></div>
+    <div class="cta">
+      <a href="contact.html#form" class="btn btn-lime">ขอใบเสนอราคาฟรี</a>
+      <a data-link="phone" href="tel:0616942944" class="btn btn-ghost"><span data-ico="phone"></span><span data-info="phone">061-694-2944</span></a>
+      <a data-link="line" href="https://line.me/ti/p/~@itecwaste" target="_blank" rel="noopener" class="btn btn-ghost"><span data-ico="line"></span><span data-info="line">@itecwaste</span></a>
+    </div>
+  </div>
 </section>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="ดูภาพ">
@@ -142,6 +143,7 @@
   main.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
 })();
 </script>
-<script src="js/common.js?v=v4-73"></script>
+<script src="js/info.js"></script>
+<script src="js/common.js?v=v4-82"></script>
 </body>
 </html>

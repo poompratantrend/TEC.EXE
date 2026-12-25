@@ -91,7 +91,7 @@
       form.reset(); syncDistricts(); form.classList.add('done'); thanks.hidden = false;
       thanks.focus({ preventScroll: true }); form.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch {
-      fail('ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรือโทร 061-694-2944');
+      fail('ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรือโทร ' + (window.ITEC_INFO?.phone || '061-694-2944'));
     } finally { btn.disabled = false; }
   });
 })();

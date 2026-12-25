@@ -3,96 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#e6f0e9">
+<meta name="theme-color" content="#ffffff">
 <title>กระบวนการ — I-TEC</title>
 <link rel="icon" href="assets/trend-e.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=v4-73">
+<link rel="stylesheet" href="css/style.css?v=v4-82">
 <script>try{if(Date.now()-(+sessionStorage.getItem("itecInk")||0)<8000&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ink-arrive","ink-cover")}catch(e){}</script>
 </head>
 <body data-scene="process">
 
-<header class="intro">
-  <div class="wrap intro-grid">
-    <div class="intro-text">
-      <h1>กระบวนการ <span class="hl">4 ขั้นตอน</span></h1>
-      <p class="lead">คัดแยกที่ต้นทาง เก็บขนด้วยรถควบคุมอุณหภูมิ เผาทำลายด้วยอุณหภูมิสูง และบันทึกปริมาณขยะด้วย E-Manifest ทุกครั้ง</p>
-      <div class="cta"><a href="contact.html#form" class="btn btn-lime">ขอใบเสนอราคาฟรี</a><a href="#explore" class="btn btn-ghost">ดูแบบ 3D ↓</a></div>
-    </div>
-    <figure class="intro-photo"><img fetchpriority="high" src="assets/gallery-13.jpg" alt="พนักงาน I-TEC ที่รถเก็บขน"></figure>
+<header class="head">
+  <div class="wrap">
+    <h1>4 ขั้นตอน โปร่งใส<br>ตรวจสอบได้</h1>
+    <p class="lead">ดูแลโดยทีมงานที่ผ่านการฝึกอบรม การป้องกันและระงับการแพร่เชื้อจากมูลฝอยติดเชื้อ</p>
   </div>
 </header>
 
-<section style="background:var(--bg)">
+<section class="flush" id="explore">
+  <div class="wrap route">
+    <div class="view3d"><canvas class="stage" id="stage" role="img" aria-label="ภาพ 3D ของขั้นตอนที่เลือก"></canvas></div>
+    <ol class="stops" id="stepList">
+      <li><button type="button"><i>1</i><h2>คัดแยก &amp; บรรจุที่ต้นทาง</h2></button><p>ขยะติดเชื้อถูกคัดแยกลงถังบรรจุมาตรฐาน พร้อมอบรมบุคลากรให้คัดแยกได้ถูกต้อง</p><img class="contain" src="assets/bin-bag.png" alt="ถังและถุงแดงมาตรฐาน" loading="lazy"></li>
+      <li><button type="button"><i>2</i><h2>เก็บขนด้วยรถควบคุมอุณหภูมิ</h2></button><p>รถเก็บขนควบคุมอุณหภูมิตามกฎหมาย ติดตามการเดินรถแบบเรียลไทม์ด้วย GPS</p><img src="assets/gallery-14.jpg" alt="พนักงานที่ท้ายรถเก็บขน" loading="lazy"></li>
+      <li><button type="button"><i>3</i><h2>เผาทำลายด้วยอุณหภูมิสูง</h2></button><p>เข้าเตาเผาอุณหภูมิสูงปลอดมลพิษ ตามกฎกระทรวงว่าด้วยการจัดการมูลฝอยติดเชื้อ พ.ศ.2545</p><img src="assets/plant-team-m.jpg" alt="ศูนย์กำจัดด้วยเตาเผา" loading="lazy"></li>
+      <li><button type="button"><i>4</i><h2>รายงานผลด้วย E-Manifest</h2></button><p>ทุกครั้งที่เก็บขน บันทึกจำนวนถุงและน้ำหนักขยะติดเชื้อไว้ในระบบ E-Manifest</p><img src="assets/gallery-28.jpg" alt="ชั่งน้ำหนักถังบรรจุก่อนบันทึก" loading="lazy"></li>
+    </ol>
+  </div>
+</section>
+
+<section class="closer deep">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="tag">สรุป</span><h2>4 ขั้นตอน โปร่งใส ตรวจสอบได้</h2></div><p>ทีมงานผ่านการฝึกอบรมการป้องกันและระงับการแพร่เชื้อจากมูลฝอยติดเชื้อ</p></div>
-    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
-      <article class="card"><span class="num">01</span><div class="thumb contain"><img src="assets/bin-bag.png" alt="" loading="lazy"></div><div class="body"><h3>คัดแยก &amp; บรรจุ</h3><p>ถังและถุงแดงมาตรฐาน</p></div></article>
-      <article class="card"><span class="num">02</span><div class="thumb"><img src="assets/gallery-26.jpg" alt="" loading="lazy"></div><div class="body"><h3>เก็บขน</h3><p>รถควบคุมอุณหภูมิ + GPS</p></div></article>
-      <article class="card"><span class="num">03</span><div class="thumb"><img src="assets/gallery-4.jpg" alt="" loading="lazy"></div><div class="body"><h3>เผาทำลาย</h3><p>เตาเผาอุณหภูมิสูงปลอดมลพิษ</p></div></article>
-      <article class="card"><span class="num">04</span><div class="thumb"><img src="assets/gallery-19.jpg" alt="" loading="lazy"></div><div class="body"><h3>รายงานผล</h3><p>Manifest / E-Manifest</p></div></article>
+    <div><h2>เริ่มต้นง่าย แค่บอกประเภทและปริมาณขยะ</h2><p class="lead">ปรึกษาฟรี ให้บริการกรุงเทพฯ ปริมณฑล และจังหวัดใกล้เคียง</p></div>
+    <div class="cta">
+      <a href="contact.html#form" class="btn btn-lime">ขอใบเสนอราคาฟรี</a>
+      <a data-link="phone" href="tel:0616942944" class="btn btn-ghost"><span data-ico="phone"></span><span data-info="phone">061-694-2944</span></a>
+      <a data-link="line" href="https://line.me/ti/p/~@itecwaste" target="_blank" rel="noopener" class="btn btn-ghost"><span data-ico="line"></span><span data-info="line">@itecwaste</span></a>
     </div>
   </div>
 </section>
 
-<section class="hero explorer3d" id="explore">
-  <canvas class="stage" id="stage"></canvas>
-  <div class="wrap explorer">
-    <div>
-      <span class="tag" style="color:var(--lime)">กระบวนการ 4 ขั้นตอน</span>
-      <div class="svc-list" id="stepList"></div>
-    </div>
-    <div class="svc-panel" id="stepPanel"></div>
-  </div>
-  <div class="svc-arrows"><button data-go="-1" aria-label="ขั้นก่อนหน้า">‹</button><span id="stepCount">1 / 4</span><button data-go="1" aria-label="ขั้นถัดไป">›</button></div>
-</section>
-
-<script src="js/common.js?v=v4-73"></script>
+<script src="js/info.js"></script>
+<script src="js/common.js?v=v4-82"></script>
 <script>
-// steps work like the services page: tap / arrows / keys / swipe. The 3D travels continuously to the chosen step.
+// four stops on one route. Wide screens: click a stop, or let it move on by itself. Phones: the picture stays on top
+// and follows the stop being read.
 (() => {
-  const STEPS = [
-    { t: 'คัดแยก & บรรจุที่ต้นทาง', d: 'ขยะติดเชื้อจากคลินิกถูกคัดแยกลงถังบรรจุมาตรฐาน พร้อมอบรมบุคลากรให้คัดแยกได้ถูกต้อง แล้วยกขึ้นรถ', img: 'assets/bin-bag.png', contain: true },
-    { t: 'เก็บขนด้วยรถควบคุมอุณหภูมิ', d: 'รถเก็บขนควบคุมอุณหภูมิตามกฎหมาย ออกจากคลินิกสู่ศูนย์กำจัด ติดตามการเดินรถแบบเรียลไทม์ด้วย GPS', img: 'assets/gallery-26.jpg' },
-    { t: 'เผาทำลายด้วยอุณหภูมิสูง', d: 'ถึงศูนย์กำจัด ขยะติดเชื้อเข้าเตาเผาอุณหภูมิสูงปลอดมลพิษ ตามกฎกระทรวงว่าด้วยการจัดการมูลฝอยติดเชื้อ พ.ศ.2545', img: 'assets/gallery-4.jpg' },
-    { t: 'รายงานผลด้วย E-Manifest', d: 'ทุกครั้งที่เก็บขน บันทึกจำนวนถุงและน้ำหนักขยะติดเชื้อไว้ในระบบ E-Manifest', img: 'assets/gallery-19.jpg' }
-  ];
-  const list = document.getElementById('stepList'), panel = document.getElementById('stepPanel');
-  list.innerHTML = STEPS.map((s, i) => `<button data-i="${i}"><i>0${i + 1}</i>${s.t}</button>`).join('');
+  const list = document.getElementById('stepList'), rows = [...list.children], view = document.querySelector('.view3d');
+  const phone = () => innerWidth < 981;
   let cur = -1, auto = true;
   window.processProgress = () => Math.max(0, cur);
   const pick = (i, user) => {
     if (user) auto = false;
-    i = (i + STEPS.length) % STEPS.length; if (i === cur) return;
-    const dir = cur < 0 || i > cur || (cur === STEPS.length - 1 && i === 0) ? 1 : -1;
-    cur = i;
-    list.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
-    movePill(list, i);
-    // keep the chosen chip visible by scrolling only the chip row (scrollIntoView would also move the page)
-    const chip = list.children[i];
-    if (chip && list.scrollWidth > list.clientWidth) list.scrollTo({ left: chip.offsetLeft - list.clientWidth / 2 + chip.offsetWidth / 2, behavior: 'smooth' });
-    const s = STEPS[i];
-    swapPanel(panel, `<img src="${s.img}" alt=""${s.contain ? ' class="contain"' : ''}><h3>${s.t}</h3><p>${s.d}</p>
-      <div class="cta" style="margin-top:14px"><a class="btn btn-lime" href="contact.html#form">เริ่มใช้บริการ</a></div>`, dir);
-    document.getElementById('stepCount').textContent = `${i + 1} / ${STEPS.length}`;
+    i = (i + rows.length) % rows.length; if (i === cur) return;
+    cur = i; list.style.setProperty('--at', i);
+    rows.forEach((r, k) => { r.classList.toggle('on', k === i); r.classList.toggle('done', k < i); r.querySelector('button').setAttribute('aria-current', k === i ? 'step' : 'false'); });
   };
-  list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i, true); });
-  document.querySelector('.svc-arrows').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(cur + +b.dataset.go, true); });
-  addEventListener('keydown', e => {
-    if (e.target.closest?.('input,textarea,select') || document.querySelector('.hero').getBoundingClientRect().bottom < 200) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); pick(cur + 1, true); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); pick(cur - 1, true); }
-  });
-  let sx = null; const hero = document.querySelector('.hero');
-  hero.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-  hero.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50 && !e.target.closest('.svc-list')) pick(cur + (dx < 0 ? 1 : -1), true); sx = null; });
+  list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick(rows.indexOf(li), true); });
   pick(0);
-  const seen = () => { const r = hero.getBoundingClientRect(); return !document.hidden && r.top < innerHeight * .6 && r.bottom > innerHeight * .4; };
+  addEventListener('scroll', () => {
+    if (!phone()) return;
+    const line = view.getBoundingClientRect().bottom + (innerHeight - view.getBoundingClientRect().bottom) * .45;
+    let i = 0; rows.forEach((r, k) => { if (r.getBoundingClientRect().top < line) i = k; });
+    pick(i);
+  }, { passive: true });
+  let sx = null;
+  view.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  view.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50 && !phone()) pick(cur + (dx < 0 ? 1 : -1), true); });
+  const seen = () => { const r = view.getBoundingClientRect(); return !document.hidden && !phone() && r.top < innerHeight * .6 && r.bottom > innerHeight * .4; };
   let watched = 0;                                        // moves on by itself after 7 s of being watched
   setInterval(() => { watched = seen() ? watched + 1 : 0; if (auto && watched >= 7) { watched = 0; pick(cur + 1); } }, 1000);
 })();
 </script>
-<script src="js/dist/scene.js?v=v4-73"></script>
+<script src="js/dist/scene.js?v=v4-82"></script>
 </body>
 </html>
