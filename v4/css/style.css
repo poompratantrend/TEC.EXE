@@ -321,18 +321,17 @@ textarea{min-height:100px;resize:vertical}
 .form .qf-lead{color:var(--ink-2);margin-top:-10px}
 .form .req{color:#b3261e}
 .form .opt{color:var(--ink-2);font-size:.86rem}
-.form>label>input,.form>label>select,.form>label>textarea{display:block;margin-top:6px}
+.form label>input:not([type=radio],[type=checkbox],[hidden]),.form label>select:not([hidden]),.form label>textarea{display:block;margin-top:6px}
 .form fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px}
 .form legend{font-size:.92rem;color:var(--ink-2);margin-bottom:8px;width:100%}
 .qf-chips label{display:inline-flex;cursor:pointer}
 .qf-chips input{position:absolute;opacity:0;width:1px;height:1px}
-.qf-chips label>span,.areas button{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #a9c4b3;background:#fff;color:var(--ink);font-size:.95rem;line-height:1.5;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.qf-chips label:hover>span,.areas button:hover{border-color:var(--brand)}
-.qf-chips input:checked+span,.areas button.on{background:var(--act);border-color:var(--act);color:#fff}
+.qf-chips label>span{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #a9c4b3;background:#fff;color:var(--ink);font-size:.95rem;line-height:1.5;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.qf-chips label:hover>span{border-color:var(--brand)}
+.qf-chips input:checked+span{background:var(--act);border-color:var(--act);color:#fff}
 .qf-chips input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
-.areas{display:flex;flex-wrap:wrap;gap:8px}
-.area-lab{font-size:.92rem;color:var(--ink-2);margin-bottom:8px}
-.area-note{margin-top:10px;color:var(--ink-2);font-size:.95rem}
+.form .qf-part{display:grid;gap:16px 18px;grid-template-columns:1fr 1fr;min-width:0}
+.form .qf-part[hidden]{display:none}
 .qf-loc{display:grid;gap:6px}
 .qf-loc-row{display:flex;gap:8px;flex-wrap:wrap}
 .qf-loc-row input{flex:1 1 220px;width:auto}
@@ -350,7 +349,7 @@ textarea{min-height:100px;resize:vertical}
 .qf-page{padding:40px 0 70px;background:var(--bg)}
 .qf-wrap{max-width:760px;display:grid;gap:14px}
 .qf-banner{justify-self:start;background:#fff4dc;color:#7a5410;border-radius:8px;padding:6px 14px;font-size:.9rem;font-weight:600}
-@media (max-width:620px){.form{grid-template-columns:1fr;padding:24px 18px}}
+@media (max-width:620px){.form{grid-template-columns:1fr;padding:24px 18px}.form .qf-part{grid-template-columns:1fr}}
 
 /* ---------- photo viewer (gallery) ---------- */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(246,250,247,.98);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(16px + var(--sat)) 16px calc(16px + var(--sab))}

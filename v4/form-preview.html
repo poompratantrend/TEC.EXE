@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/trend-e.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=v4-83">
+<link rel="stylesheet" href="css/style.css?v=v4-84">
 <script>try{if(Date.now()-(+sessionStorage.getItem("itecInk")||0)<8000&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ink-arrive","ink-cover")}catch(e){}</script>
 </head>
 <body>
@@ -34,19 +34,27 @@
       <label class="full">อีเมล<input name="email" id="qf-email" type="email" inputmode="email" placeholder="ถ้ามี"></label>
 
       <h4 class="full">สถานที่ให้เข้าเก็บ</h4>
-      <label>จังหวัด <span class="req">*</span><select name="province" id="qf-province" required></select></label>
-      <label>เขต / อำเภอ <span class="req">*</span>
-        <select name="district" id="qf-district" required></select>
-        <input name="district_other" id="qf-district-other" placeholder="พิมพ์เขต / อำเภอ" hidden></label>
-      <label class="full" id="qf-province-other-row"><input name="province_other" id="qf-province-other" placeholder="พิมพ์ชื่อจังหวัด" hidden></label>
-      <label class="full">รหัสไปรษณีย์ <span class="req">*</span><input name="postcode" id="qf-postcode" required inputmode="numeric" pattern="\d{5}" minlength="5" maxlength="5" placeholder="10160"></label>
-      <label class="full">ที่อยู่ / จุดสังเกต <span class="req">*</span> <span class="opt">หรือใส่ตำแหน่งด้านล่างแทนก็ได้</span>
-        <textarea name="address" id="qf-address" rows="2" placeholder="เลขที่ ซอย ถนน แขวง/ตำบล หรือจุดสังเกต เช่น ตรงข้ามตลาด…"></textarea></label>
-      <div class="full qf-loc">
-        <label for="qf-location">ตำแหน่งบนแผนที่ <span class="opt">ถ้าสะดวก · วางลิงก์ Google Maps หรือกดปุ่ม</span></label>
-        <div class="qf-loc-row"><input name="location" id="qf-location" placeholder="https://maps.app.goo.gl/…"><button class="btn btn-ghost" type="button" id="qf-locate">ใช้ตำแหน่งปัจจุบัน</button></div>
-        <small id="qf-locate-note"></small>
-      </div>
+      <fieldset class="full qf-chips qf-mode"><legend>บอกที่อยู่แบบไหนก็ได้ เลือกอย่างเดียว</legend>
+        <label><input type="radio" name="place" value="address" checked><span>เลือกที่อยู่</span></label>
+        <label><input type="radio" name="place" value="map"><span>ส่งลิงก์แผนที่</span></label>
+      </fieldset>
+      <fieldset class="full qf-part" id="qf-by-address">
+        <label>จังหวัด <span class="req">*</span><select name="province" id="qf-province" required></select>
+          <input name="province_other" id="qf-province-other" placeholder="พิมพ์ชื่อจังหวัด" aria-label="ชื่อจังหวัด" hidden></label>
+        <label>เขต / อำเภอ <span class="req">*</span><select name="district" id="qf-district" required></select>
+          <input name="district_other" id="qf-district-other" placeholder="พิมพ์เขต / อำเภอ" aria-label="เขต / อำเภอ" hidden></label>
+        <label>แขวง / ตำบล <span class="opt">ไม่แน่ใจ ข้ามได้</span><select name="subdistrict" id="qf-subdistrict"></select>
+          <input name="subdistrict_other" id="qf-subdistrict-other" placeholder="พิมพ์แขวง / ตำบล" aria-label="แขวง / ตำบล" hidden></label>
+        <label>รหัสไปรษณีย์ <span class="opt" id="qf-postcode-hint">ขึ้นให้เอง แก้ได้</span><input name="postcode" id="qf-postcode" inputmode="numeric" pattern="\d{5}" minlength="5" maxlength="5"></label>
+        <label class="full">เลขที่ ซอย ถนน <span class="req">*</span><input name="address" id="qf-address" required placeholder="เช่น 472/1 ซ.เพชรเกษม 55/2"></label>
+      </fieldset>
+      <fieldset class="full qf-part" id="qf-by-map" hidden disabled>
+        <div class="full qf-loc">
+          <label for="qf-location">ลิงก์แผนที่ หรือชื่อสถานที่ <span class="req">*</span></label>
+          <div class="qf-loc-row"><input name="location" id="qf-location" required placeholder="วางลิงก์ Google Maps หรือพิมพ์ชื่อสถานที่"><button class="btn btn-ghost" type="button" id="qf-locate">ใช้ตำแหน่งปัจจุบัน</button></div>
+          <small id="qf-locate-note" role="status">ไม่ต้องกรอกที่อยู่ ทีมงานดูจากแผนที่ให้</small>
+        </div>
+      </fieldset>
 
       <h4 class="full">ขยะและการเข้าเก็บ</h4>
       <fieldset class="full qf-chips"><legend>ชนิดขยะ <span class="opt">เลือกได้หลายข้อ</span></legend>
@@ -97,7 +105,8 @@
 </section>
 
 <script src="js/info.js"></script>
-<script src="js/common.js?v=v4-83"></script>
-<script src="js/quote-form.js?v=v4-83"></script>
+<script src="js/common.js?v=v4-84"></script>
+<script src="js/thai-areas.js?v=v4-84"></script>
+<script src="js/quote-form.js?v=v4-84"></script>
 </body>
 </html>
