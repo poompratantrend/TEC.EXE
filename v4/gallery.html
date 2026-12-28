@@ -8,12 +8,12 @@
 <link rel="icon" href="assets/trend-e.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=v4-84">
+<link rel="stylesheet" href="css/style.css?v=v4-85">
 <script>try{if(Date.now()-(+sessionStorage.getItem("itecInk")||0)<8000&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ink-arrive","ink-cover")}catch(e){}</script>
 <style>
 /* albums: one lead photo and up to four chosen ones; the rest open in the viewer */
 .jump{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px}
-.jump a{font-family:Prompt;font-weight:600;font-size:.98rem;color:var(--act);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.jump a{font-family:Prompt;font-weight:600;font-size:.98rem;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .jump a:hover{text-decoration-thickness:3px}
 .alb{scroll-margin-top:110px}
 .alb + .alb{margin-top:72px}
@@ -47,12 +47,13 @@
 </head>
 <body>
 
-<header class="head">
+<header class="head deep">
   <div class="wrap">
     <h1>ภาพการทำงานจริง<br>ของทีม I-TEC</h1>
     <div><p class="lead">ตั้งแต่การเก็บขนที่ต้นทาง การดูแลความสะอาดถังบรรจุ จนถึงการอบรมและเยี่ยมชมศูนย์กำจัด</p>
       <nav class="jump" id="jump" aria-label="หมวดภาพ"></nav></div>
   </div>
+  <figure class="photo"><img fetchpriority="high" src="assets/gallery-47.jpg" alt="พนักงานล้างทำความสะอาดถังบรรจุ" style="object-position:60% 60%"></figure>
 </header>
 
 <section class="flush"><div class="wrap" id="albums"></div></section>
@@ -144,6 +145,6 @@
 })();
 </script>
 <script src="js/info.js"></script>
-<script src="js/common.js?v=v4-84"></script>
+<script src="js/common.js?v=v4-85"></script>
 </body>
 </html>

@@ -127,29 +127,47 @@ html.menu-open,html.menu-open body{overflow:hidden;touch-action:none}
 .soc-maps{background:#fff;color:#1A73E8;box-shadow:inset 0 0 0 1px var(--line)}.soc-phone{background:var(--act)}.soc-mail{background:#EA4335}
 
 /* ---------- page heads ---------- */
-.head{padding:46px 0 34px}
-.head .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 60px;align-items:end}
-.head .lead{padding-bottom:.45em}
-@media (max-width:860px){.head{padding:36px 0 28px}.head .wrap{grid-template-columns:1fr;gap:12px}.head .lead{padding-bottom:0}}
+.head{display:grid;align-items:center;min-height:clamp(300px,42svh,380px)}
+.head .wrap{position:relative;z-index:1;padding:44px 0}
+.head .wrap>*{max-width:min(33em,47%)}
+.head h1{font-size:clamp(1.95rem,3.7vw,3rem)}
+.head .lead{margin-top:14px}
+.head .photo{position:absolute;inset:0 0 0 44%;margin:0;-webkit-mask-image:var(--melt);mask-image:var(--melt)}
+@media (max-width:860px){
+  .head{min-height:0;display:block}
+  .head .wrap{padding:32px 0 24px}
+  .head .wrap>*{max-width:none}
+  .head .photo{position:relative;inset:auto;height:210px;margin-top:-40px}
+}
+
+@media (min-width:861px){.head + .flush{padding-top:40px}}
 
 /* ---------- home ---------- */
 .deep{background:var(--deep);color:#fff}
 .deep .lead,.deep p{color:var(--on-deep)}
+/* the photo melts into a soft-focus green copy of itself (assets/hero-soft.jpg: blurred in advance, so there is no live blur to slow scrolling) */
+.opening,.head,.closer{position:relative;isolation:isolate;overflow:hidden}
+.opening,.head{--melt:linear-gradient(90deg,transparent,rgba(0,0,0,.08) 70px,rgba(0,0,0,.4) 150px,rgba(0,0,0,.82) 235px,#000 320px)}
 .opening{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:min(calc(100svh - var(--navh)),640px)}
-.opening .say{align-self:center;padding:56px 56px 56px max(var(--gut),calc(50vw - 600px))}
-.opening .lead{margin:20px 0 30px;max-width:34em}
-.opening .photo{position:relative;margin:0}
-.opening .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.opening::before,.head::before,.closer::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../assets/hero-soft.jpg) 50% 50%/100% 100%}
+.opening::after,.head::after,.closer::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,48,27,.42),rgba(5,48,27,.24) 42%,rgba(5,48,27,0) 60%)}
+.opening .say{position:relative;z-index:1;align-self:center;padding:56px 56px 56px max(var(--gut),calc(50vw - 600px))}
+.opening .lead{margin:20px 0 30px;max-width:27em}
+.opening .photo{position:relative;margin:0 0 0 -130px;-webkit-mask-image:var(--melt);mask-image:var(--melt)}
+.opening .photo img,.head .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
 .cert{display:flex;align-items:center;gap:14px;margin-top:34px;font-size:.92rem;line-height:1.5;color:var(--on-deep)}
 .cert img{height:60px;width:auto;background:#fff;border-radius:8px;padding:4px 6px}
 .cert b{display:block;font-family:Prompt;font-weight:600;color:#fff}
 @media (max-width:860px){
   .opening{grid-template-columns:1fr;min-height:0}
   .opening .say{padding:36px var(--gut) 34px}
-  .opening .lead{margin:14px 0 24px}
+  .opening .lead{margin:14px 0 24px;max-width:34em}
   .opening .cta .btn{flex:1 1 auto}
   .cert{margin-top:24px}
-  .opening .photo{aspect-ratio:4/3}
+  .opening,.head{--melt:linear-gradient(180deg,transparent,rgba(0,0,0,.4) 60px,rgba(0,0,0,.85) 110px,#000 150px)}
+  .opening::before,.head::before,.closer::before{background-size:auto 100%;background-position:75% 50%}
+  .opening::after,.head::after{background:linear-gradient(180deg,rgba(5,48,27,.55),rgba(5,48,27,.2) 60%,rgba(5,48,27,0))}
+  .opening .photo{aspect-ratio:1/1;margin:-48px 0 0;}
 }
 
 /* proof: the licence is the statement, the rest is a ruled list */
@@ -365,6 +383,7 @@ textarea{min-height:100px;resize:vertical}
 
 /* ---------- the close: ask for a price, then the footer, one dark block ---------- */
 .closer{padding:72px 0}
+.closer::after{background:linear-gradient(180deg,rgba(11,77,44,0) 45%,var(--deep))}   /* settles into the footer colour */
 .closer .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 64px;align-items:center}
 .closer h2{font-size:clamp(1.75rem,3.6vw,2.9rem)}
 .closer p{margin-top:12px}
