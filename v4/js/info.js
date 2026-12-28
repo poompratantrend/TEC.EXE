@@ -25,6 +25,9 @@ window.ITEC_INFO = {
   // TikTok
   tiktok: "@itec481",
 
+  // วิดีโอแนะนำศูนย์ (ลิงก์ YouTube ที่โชว์หน้าแรกและหน้าเกี่ยวกับเรา)
+  youtube: "https://www.youtube.com/watch?v=m6gmGnzzSiw",
+
   // อีเมล
   email: "otrend@hotmail.com",
 

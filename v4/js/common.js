@@ -13,7 +13,7 @@
   // contact details come from js/info.js (the one file the owner edits); if that file is broken or missing, the
   // values below and the ones written in the pages are shown instead
   const INFO = { phone: '061-694-2944', phone2: '084-664-1571', office: '02-454-8040', office2: '02-801-5724', line: '@itecwaste',
-    facebookName: 'ขยะติดเชื้อ มูลฝอยติดเชื้อ ศูนย์ I-TEC', facebookLink: 'https://www.facebook.com/100057056246153', tiktok: '@itec481',
+    facebookName: 'ขยะติดเชื้อ มูลฝอยติดเชื้อ ศูนย์ I-TEC', facebookLink: 'https://www.facebook.com/100057056246153', tiktok: '@itec481', youtube: 'https://www.youtube.com/watch?v=m6gmGnzzSiw',
     email: 'otrend@hotmail.com', address: '472/1 ซ.เพชรเกษม 55/2 แขวงหลักสอง เขตบางแค กรุงเทพฯ 10160', mapSearch: '472/1 ซอยเพชรเกษม 55/2 บางแค กรุงเทพ' };
   for (const [k, v] of Object.entries(window.ITEC_INFO || {})) if (k in INFO && typeof v === 'string') INFO[k] = v.trim();
   window.ITEC_INFO = INFO;
@@ -38,6 +38,29 @@
       if (!url) el.hidden = true; else if (el.getAttribute(at) !== url) el.setAttribute(at, url);
     });
   };
+
+  // intro film: the poster comes first, the YouTube player only loads when it is pressed; no usable link = no film
+  const FILM = 'm6gmGnzzSiw', film = (INFO.youtube.match(/(?:[?&]v=|youtu\.be\/|\/(?:embed|shorts|live)\/)([\w-]{11})/) || [])[1];
+  document.querySelectorAll('[data-film-part]').forEach(el => { if (!film) el.hidden = true; });
+  if (film) document.querySelectorAll('[data-film]').forEach(a => {
+    const img = a.querySelector('img');
+    if (film !== FILM) {
+      a.href = 'https://www.youtube.com/watch?v=' + film;
+      img.style.transform = 'none';
+      img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${film}/hqdefault.jpg`; };   // not every video has the large poster
+      img.src = `https://i.ytimg.com/vi/${film}/maxresdefault.jpg`;
+    }
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const box = document.createElement('div'), f = document.createElement('iframe');
+      box.className = 'film';
+      f.src = `https://www.youtube-nocookie.com/embed/${film}?autoplay=1&rel=0&playsinline=1`;
+      f.title = 'วิดีโอแนะนำศูนย์ I-TEC'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.append(f); a.replaceWith(box); f.focus();
+    });
+  });
 
   const header = `
   <nav class="nav" id="nav"><div class="wrap bar">
